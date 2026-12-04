@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.17](https://github.com/Soli0222/emoji-renderer/compare/v1.4.16...v1.4.17) (2026-12-04)
+
+
+### バグ修正・依存関係の更新
+
+* **deps:** update python fastapi to v0.165.1 ([#304](https://github.com/Soli0222/emoji-renderer/issues/304)) ([7aab3d7](https://github.com/Soli0222/emoji-renderer/commit/7aab3d78fe751619eb64dc4a7d39dae7c1a4f25d))
+* **deps:** update python pydantic-settings to v2.16.4 ([#305](https://github.com/Soli0222/emoji-renderer/issues/305)) ([812df00](https://github.com/Soli0222/emoji-renderer/commit/812df00eb61e7eb649a3a65139870cf7cce259fb))
+
 ## [1.4.16](https://github.com/Soli0222/emoji-renderer/compare/v1.4.15...v1.4.16) (2026-11-28)
 
 
