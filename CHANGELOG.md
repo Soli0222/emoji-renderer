@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.4.18](https://github.com/Soli0222/emoji-renderer/compare/v1.4.17...v1.4.18) (2026-12-11)
+
+
+### バグ修正・依存関係の更新
+
+* **deps:** update python docker tag to v3.15.3 ([#312](https://github.com/Soli0222/emoji-renderer/issues/312)) ([0352faa](https://github.com/Soli0222/emoji-renderer/commit/0352faa23b2bc2639ae3d8363eb8e8fc08fa1ef8))
+* **deps:** update python fastapi to v0.166.0 ([#313](https://github.com/Soli0222/emoji-renderer/issues/313)) ([1598573](https://github.com/Soli0222/emoji-renderer/commit/159857310db3847c447679974960399dffab5ab6))
+* **deps:** update python ruff to v0.17.7 ([#314](https://github.com/Soli0222/emoji-renderer/issues/314)) ([b4fcf1c](https://github.com/Soli0222/emoji-renderer/commit/b4fcf1cc17f663fe1b55ed453ab939d41957e03d))
+* **deps:** update python uvicorn to v0.56.0 ([#310](https://github.com/Soli0222/emoji-renderer/issues/310)) ([e85bdac](https://github.com/Soli0222/emoji-renderer/commit/e85bdac33ecbfb2e0e947b341afcde76905b9238))
+
 ## [1.4.17](https://github.com/Soli0222/emoji-renderer/compare/v1.4.16...v1.4.17) (2026-12-06)
 
 
