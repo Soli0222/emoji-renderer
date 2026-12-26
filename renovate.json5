@@ -3,7 +3,8 @@
   "extends": [
     "config:recommended",
     "security:minimumReleaseAgeNpm",
-    ":dependencyDashboard"
+    ":dependencyDashboard",
+    "github>Soli0222/repo-baseline"
   ],
   pinDigests: false,
   timezone: 'Asia/Tokyo',

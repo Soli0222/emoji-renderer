@@ -138,8 +138,9 @@ celerybeat.pid
 *.sage.py
 
 # Environments
-.env
-.envrc
+.env*
+!.env.example
+!.env.*.example
 .venv
 env/
 venv/
@@ -207,3 +208,6 @@ __marimo__/
 
 #　mac
 .DS_Store
+coverage/
+.idea/
+.vscode/
