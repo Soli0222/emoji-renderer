@@ -1,6 +1,9 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 jobs:
   test:
@@ -78,3 +81,16 @@ jobs:
           tags: emoji-renderer:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  required:
+    name: CI required
+    if: always()
+    needs: [test, lint, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require all CI jobs
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: jq -e 'length > 0 and all(.[]; .result == "success")' <<< "$RESULTS"
