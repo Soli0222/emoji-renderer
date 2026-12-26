@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.4.19](https://github.com/Soli0222/emoji-renderer/compare/v1.4.18...v1.4.19) (2026-12-26)
+
+
+### バグ修正・依存関係の更新
+
+* **deps:** update python fastapi to v0.168.1 ([#318](https://github.com/Soli0222/emoji-renderer/issues/318)) ([5a54742](https://github.com/Soli0222/emoji-renderer/commit/5a547425023dd786d80b2f4356243954fb67e1ab))
+* **deps:** update python fastapi to v0.168.3 ([#322](https://github.com/Soli0222/emoji-renderer/issues/322)) ([7fdbf7a](https://github.com/Soli0222/emoji-renderer/commit/7fdbf7a832a1840266bcf13739c0024ce9e0b10c))
+* **deps:** update python fastapi to v0.168.4 ([#326](https://github.com/Soli0222/emoji-renderer/issues/326)) ([0d8f45a](https://github.com/Soli0222/emoji-renderer/commit/0d8f45ade0bd400eb472968e8d8bdc21ea1f5ebf))
+* **deps:** update python fastapi to v0.168.5 ([#327](https://github.com/Soli0222/emoji-renderer/issues/327)) ([fff754b](https://github.com/Soli0222/emoji-renderer/commit/fff754bad6bc926b6bf41a4e92439feaaac84ded))
+* **deps:** update python mypy to v2.5.0 ([#321](https://github.com/Soli0222/emoji-renderer/issues/321)) ([26263b2](https://github.com/Soli0222/emoji-renderer/commit/26263b2b02f71609cf3462c5a48e8c927552089e))
+* **deps:** update python prometheus-client to v0.27.0 ([#319](https://github.com/Soli0222/emoji-renderer/issues/319)) ([3e64415](https://github.com/Soli0222/emoji-renderer/commit/3e644154a44a71fb6fc5ddd1677e48bbfa8bec6e))
+* **deps:** update python ruff to v0.17.8 ([#323](https://github.com/Soli0222/emoji-renderer/issues/323)) ([8c6fc12](https://github.com/Soli0222/emoji-renderer/commit/8c6fc12bd5b1eddbf67062438a78410120f67d57))
+* **deps:** update python uvicorn to v0.58.0 ([#317](https://github.com/Soli0222/emoji-renderer/issues/317)) ([89247db](https://github.com/Soli0222/emoji-renderer/commit/89247db13d78cc8d1c4e387b1827dfd6953cd8c4))
+
 ## [1.4.18](https://github.com/Soli0222/emoji-renderer/compare/v1.4.17...v1.4.18) (2026-12-12)
 
 
