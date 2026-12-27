@@ -91,6 +91,9 @@ Content-Type: application/json
 }
 ```
 
+画像生成はプロセスあたり同時に 1 件まで、アニメーションは最大 40 フレームです。
+処理中の追加リクエストには `503 Service Unavailable` と `Retry-After: 1` を返します。
+
 ### Prometheus メトリクス（ポート9109）
 
 ```

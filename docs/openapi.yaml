@@ -52,7 +52,7 @@ paths:
   /generate:
     post:
       summary: Generate Emoji Image
-      description: Renders a static WebP or animated APNG based on strict parameters.
+      description: Renders a static WebP or animated APNG (at most 40 frames).
       requestBody:
         required: true
         content:
@@ -77,6 +77,14 @@ paths:
           description: Validation Error (Invalid hex code, unknown font ID).
         '500':
           description: Rendering Engine Error.
+        '503':
+          description: Renderer is busy; retry later.
+          headers:
+            Retry-After:
+              description: Suggested wait in seconds.
+              schema:
+                type: integer
+                example: 1
 
 components:
   schemas:

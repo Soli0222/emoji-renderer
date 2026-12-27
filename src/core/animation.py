@@ -19,6 +19,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_FPS = 20
 DEFAULT_DURATION = 1.0  # seconds
 FRAME_DURATION_MS = 50  # 1000 / 20 fps
+MAX_ANIMATION_FRAMES = 40
 
 
 class MotionType(StrEnum):
@@ -77,7 +78,7 @@ class AnimationGenerator:
             Number of frames
         """
         adjusted_duration = self.duration / speed
-        return max(1, int(self.fps * adjusted_duration))
+        return max(1, min(MAX_ANIMATION_FRAMES, int(self.fps * adjusted_duration)))
 
     def generate_frames(
         self,

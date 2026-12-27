@@ -119,6 +119,9 @@ class TestAnimationGenerator:
         count = generator.get_frame_count(100.0)  # Very fast
         assert count >= 1
 
+    def test_get_frame_count_caps_the_slowest_api_speed(self, generator):
+        assert generator.get_frame_count(0.1) == generator.get_frame_count(0.5) == 40
+
     def test_generate_frames_none_returns_single(self, generator, test_image):
         """Test NONE motion returns single frame."""
         motion = MotionConfig(type=MotionType.NONE)
