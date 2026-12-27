@@ -2,6 +2,7 @@
 
 import logging
 import uuid
+from threading import BoundedSemaphore
 
 from fastapi import APIRouter, HTTPException, Response
 
@@ -15,6 +16,8 @@ from src.core.text import LayoutConfig, TextStyle
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
+
+render_slot = BoundedSemaphore(1)
 
 
 @router.get(
@@ -61,10 +64,22 @@ async def list_fonts():
             "model": ErrorResponse,
         },
         500: {"description": "Rendering Engine Error", "model": ErrorResponse},
+        503: {"description": "Renderer is busy; retry later.", "model": ErrorResponse},
     },
 )
-async def generate_emoji(request: RenderRequest):
+def generate_emoji(request: RenderRequest):
     """Generate an emoji image or animation."""
+    if not render_slot.acquire(blocking=False):
+        raise HTTPException(
+            status_code=503, detail="Renderer is busy", headers={"Retry-After": "1"}
+        )
+    try:
+        return _render_emoji(request)
+    finally:
+        render_slot.release()
+
+
+def _render_emoji(request: RenderRequest) -> Response:
     request_id = str(uuid.uuid4())[:8]
 
     logger.info(

@@ -5,5 +5,5 @@ description: >-
 type: application
 sources:
   - https://github.com/Soli0222/emoji-renderer
-version: 0.2.20
+version: 0.2.21
 appVersion: 1.4.19

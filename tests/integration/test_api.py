@@ -1,6 +1,8 @@
 """Integration tests for API routes."""
 
 import io
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 from unittest.mock import patch
 
 import pytest
@@ -9,7 +11,7 @@ from PIL import Image
 
 from main import app
 from src.core.engine import RenderResult
-from src.core.fonts import FontInfo
+from src.core.fonts import FontInfo, font_manager
 
 
 class TestHealthEndpoint:
@@ -170,6 +172,54 @@ class TestGenerateEndpoint:
 
         assert response.status_code == 200
         assert response.headers["content-type"] == "image/apng"
+
+    @pytest.mark.parametrize(("speed", "expected_frames"), [(None, 20), (0.1, 40)])
+    def test_generate_animation_frame_budget(self, client, speed, expected_frames):
+        font_manager.initialize("./assets/fonts")
+        motion = {"type": "gaming", "intensity": "medium"}
+        if speed is not None:
+            motion["speed"] = speed
+        response = client.post(
+            "/generate",
+            json={
+                "text": "あいう",
+                "layout": {"mode": "banner"},
+                "style": {"fontId": "notosansjp_bold", "textColor": "#FF0000"},
+                "motion": motion,
+            },
+        )
+        assert response.status_code == 200
+        assert response.headers["content-type"] == "image/apng"
+        with Image.open(io.BytesIO(response.content)) as image:
+            assert image.n_frames == expected_frames
+
+    def test_generate_rejects_overlap_and_releases_slot_after_error(
+        self, client, mock_font_manager, mock_rendering_engine, valid_request
+    ):
+        started = Event()
+        finish = Event()
+
+        def blocking_render(**_kwargs):
+            started.set()
+            assert finish.wait(5)
+            raise RuntimeError("render failed")
+
+        mock_rendering_engine.render.side_effect = blocking_render
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            first = executor.submit(client.post, "/generate", json=valid_request)
+            try:
+                assert started.wait(5)
+                assert client.get("/health").status_code == 200
+                busy = client.post("/generate", json=valid_request)
+                assert busy.status_code == 503
+                assert busy.headers["retry-after"] == "1"
+                assert mock_rendering_engine.render.call_count == 1
+            finally:
+                finish.set()
+            assert first.result(timeout=5).status_code == 500
+
+        mock_rendering_engine.render.side_effect = None
+        assert client.post("/generate", json=valid_request).status_code == 200
 
     def test_generate_font_not_found(self, client, mock_rendering_engine):
         """Test error when font not found."""
