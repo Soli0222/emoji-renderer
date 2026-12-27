@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.20](https://github.com/Soli0222/emoji-renderer/compare/v1.4.19...v1.4.20) (2026-12-27)
+
+
+### バグ修正・依存関係の更新
+
+* bound rendering work and harden deployment ([#332](https://github.com/Soli0222/emoji-renderer/issues/332)) ([222de58](https://github.com/Soli0222/emoji-renderer/commit/222de58a7866e317adfad316a8a0f1263bff3292))
+
 ## [1.4.19](https://github.com/Soli0222/emoji-renderer/compare/v1.4.18...v1.4.19) (2026-12-26)
 
 
