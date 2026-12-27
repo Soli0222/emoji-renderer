@@ -1,31 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    "security:minimumReleaseAgeNpm",
-    ":dependencyDashboard",
     "github>Soli0222/repo-baseline"
   ],
-  pinDigests: false,
-  timezone: 'Asia/Tokyo',
   prConcurrentLimit: 20,
   prHourlyLimit: 10,
   "reviewers": [
     "Soli0222"
   ],
-  "assignees": [
-    "Soli0222"
-  ],
-  semanticCommits: 'enabled',
-  prCreation: 'immediate',
-  rebaseWhen: 'auto',
-  dependencyDashboard: true,
-  vulnerabilityAlerts: {
-    enabled: true,
-    labels: [
-      'security',
-    ],
-  },
   customManagers: [
     {
       customType: 'regex',
@@ -106,14 +88,12 @@
       matchDepNames: ['python'],
       groupName: 'python version',
       semanticCommitType: 'fix',
-      automerge: true,
     },
     {
       matchManagers: [
         'github-actions',
       ],
       commitMessageTopic: 'GitHub Action {{depName}}',
-      automerge: true,
     },
     {
       matchManagers: [
@@ -121,7 +101,6 @@
       ],
       commitMessageTopic: 'Python {{depName}}',
       semanticCommitType: 'fix',
-      automerge: true,
     },
     {
       matchManagers: [
@@ -133,7 +112,6 @@
       ],
       commitMessageTopic: 'Docker {{depName}}',
       semanticCommitType: 'fix',
-      automerge: true,
     },
   ],
 }
