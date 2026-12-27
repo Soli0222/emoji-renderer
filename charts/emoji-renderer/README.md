@@ -1,6 +1,6 @@
 # emoji-renderer
 
-![Version: 0.2.21](https://img.shields.io/badge/Version-0.2.21-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.4.19](https://img.shields.io/badge/AppVersion-1.4.19-informational?style=flat-square)
+![Version: 0.3.0](https://img.shields.io/badge/Version-0.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.4.19](https://img.shields.io/badge/AppVersion-1.4.19-informational?style=flat-square)
 
 A Helm chart for the Emoji Renderer Service - Misskey Custom Emoji image generation microservice
 
