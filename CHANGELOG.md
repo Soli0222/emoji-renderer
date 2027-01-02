@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.4.21](https://github.com/Soli0222/emoji-renderer/compare/v1.4.20...v1.4.21) (2027-01-02)
+
+
+### バグ修正・依存関係の更新
+
+* **deps:** update python fastapi to v0.169.0 ([#335](https://github.com/Soli0222/emoji-renderer/issues/335)) ([a05b770](https://github.com/Soli0222/emoji-renderer/commit/a05b770fe61d6641ffa235046a6fd94f5a76f710))
+* **deps:** update python fastapi to v0.169.1 ([#336](https://github.com/Soli0222/emoji-renderer/issues/336)) ([64b3c7a](https://github.com/Soli0222/emoji-renderer/commit/64b3c7ac9d3712ee9f489e6d0f47d5aa800b9f56))
+* **deps:** update python fastapi to v0.170.1 ([#338](https://github.com/Soli0222/emoji-renderer/issues/338)) ([023849b](https://github.com/Soli0222/emoji-renderer/commit/023849bfdfbbf6a7e0155dbd52c52bd305701121))
+* **deps:** update python fastapi to v0.170.3 ([#340](https://github.com/Soli0222/emoji-renderer/issues/340)) ([c1e1e1b](https://github.com/Soli0222/emoji-renderer/commit/c1e1e1b25ce4110e5f28d93e03088a93c9c6940a))
+* **deps:** update python fastapi to v0.170.4 ([#341](https://github.com/Soli0222/emoji-renderer/issues/341)) ([afc3784](https://github.com/Soli0222/emoji-renderer/commit/afc378469a5441d2f850642d548413aef1a937c8))
+* **deps:** update python fastapi to v0.170.7 ([#343](https://github.com/Soli0222/emoji-renderer/issues/343)) ([07abf6b](https://github.com/Soli0222/emoji-renderer/commit/07abf6bd8edd10eec6dfeb47615ee4d441ac251c))
+* **deps:** update python fastapi to v0.170.8 ([#344](https://github.com/Soli0222/emoji-renderer/issues/344)) ([860d7fc](https://github.com/Soli0222/emoji-renderer/commit/860d7fcb57f8b415202369bbbe97f123fb7f67a7))
+* **deps:** update python fastapi to v0.170.9 ([#346](https://github.com/Soli0222/emoji-renderer/issues/346)) ([dd6594f](https://github.com/Soli0222/emoji-renderer/commit/dd6594ff7749564d2e9ad633241a035243c46529))
+* **deps:** update python numpy to v2.6.0 ([#339](https://github.com/Soli0222/emoji-renderer/issues/339)) ([30f41e3](https://github.com/Soli0222/emoji-renderer/commit/30f41e3ef0c11147c5c4e0ef5c2e2ae42ed9bf9c))
+* **deps:** update python pydantic-settings to v2.17.0 ([#347](https://github.com/Soli0222/emoji-renderer/issues/347)) ([f2dd929](https://github.com/Soli0222/emoji-renderer/commit/f2dd9298402785acdcd87452e008185eab506f92))
+
 ## [1.4.20](https://github.com/Soli0222/emoji-renderer/compare/v1.4.19...v1.4.20) (2026-12-27)
 
 
